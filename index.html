@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PureFallen's NGS Player Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PureFallen's NGS Player Shop</h1>
+    <p id="contact">Loading catalog…</p>
+    <p class="meta" id="credentials" hidden></p>
+  </header>
+  <section class="controls">
+    <input id="search" type="search" placeholder="Search items">
+    <div id="filters" class="filters"></div>
+  </section>
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Category</th>
+          <th>Qty</th>
+          <th id="ship1-header">Ship 1 lowest</th>
+          <th>My price</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden>No matching items.</p>
+  </main>
+  <footer>
+    <p class="meta" id="generated"></p>
+    <p class="meta">Prices and availability can change. This catalog is provided without warranty.</p>
+    <p class="meta">© <span id="sega-copyright-years">2012–2026</span> SEGA. All rights reserved. PHANTASY STAR ONLINE 2 NEW GENESIS item names and icons remain SEGA property. Unofficial fan catalog.</p>
+  </footer>
+  <div id="icon-zoom" class="icon-zoom" hidden>
+    <div class="icon-zoom-card" role="dialog" aria-modal="true" aria-labelledby="icon-zoom-name">
+      <img alt="">
+      <p id="icon-zoom-name" class="icon-zoom-name"></p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
