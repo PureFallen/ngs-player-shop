@@ -102,7 +102,6 @@ function renderRows() {
     tr.innerHTML = `
       <td data-label="Item"><span class="item-cell">${itemCell(item)}</span></td>
       <td data-label="Category">${escapeHtml(item.group)}</td>
-      <td data-label="Qty">${item.quantity}</td>
       <td data-label="${escapeHtml(state.ship1Label)}" class="${unobtainable ? "unobtainable" : ""}">${ship1Cell(item, unobtainable, expanded)}</td>
       <td data-label="My price">${priceCell(item)}</td>
     `;
@@ -185,7 +184,7 @@ function listingsRow(item) {
   const cap = item.listings_capped
     ? `<p class="meta">Showing the ${item.listings.length} captured offers. The game search caps at 50.</p>`
     : "";
-  tr.innerHTML = `<td colspan="5"><ul class="listings">${rows}</ul>${cap}</td>`;
+  tr.innerHTML = `<td colspan="4"><ul class="listings">${rows}</ul>${cap}</td>`;
   return tr;
 }
 
