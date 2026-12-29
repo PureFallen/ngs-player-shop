@@ -71,7 +71,8 @@ function formatTimestamp(value) {
 function renderFilters() {
   const root = document.getElementById("filters");
   root.innerHTML = "";
-  ["All", ...state.groups].forEach((group) => {
+  const filters = ["All", "In shop", ...state.groups];
+  filters.forEach((group) => {
     const button = document.createElement("button");
     button.textContent = group;
     button.className = state.group === group ? "active" : "";
@@ -87,9 +88,12 @@ function renderFilters() {
 function renderRows() {
   const query = state.query.trim().toLowerCase();
   const rows = state.items.filter((item) => {
-    const groupOk = state.group === "All" || item.group === state.group;
+    const groupOk = state.group === "All"
+      || (state.group === "In shop" && item.in_shop)
+      || item.group === state.group;
     const soldOut = item.status === "unobtainable" ? "sold out" : "";
-    const text = `${item.name} ${item.group} ${item.status} ${item.ship1_label} ${soldOut}`.toLowerCase();
+    const inShop = item.in_shop ? "in shop" : "";
+    const text = `${item.name} ${item.group} ${item.status} ${item.ship1_label} ${soldOut} ${inShop}`.toLowerCase();
     return groupOk && (!query || text.includes(query));
   });
   const body = document.getElementById("rows");
@@ -117,7 +121,10 @@ function itemCell(item) {
   const icon = item.icon
     ? `<button type="button" class="item-icon-button" data-icon="${escapeHtml(item.icon)}" data-name="${escapeHtml(item.name)}" aria-label="Zoom icon for ${escapeHtml(item.name)}"><img class="item-icon" src="${escapeHtml(item.icon)}" alt="" width="32" height="32"></button>`
     : "";
-  return `${icon}<span class="item-name">${escapeHtml(item.name)}</span>${searchLink(item)}`;
+  const shop = item.in_shop
+    ? `<span class="in-shop" title="Listed in the Player Shop right now">In shop</span>`
+    : "";
+  return `${icon}<span class="item-name">${escapeHtml(item.name)}</span>${shop}${searchLink(item)}`;
 }
 
 function openIconZoom(src, name) {
